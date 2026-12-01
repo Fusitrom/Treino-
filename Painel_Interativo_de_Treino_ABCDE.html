@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STUDIO.FIT // Treino Sequencial ABCDE</title>
+
+  <!-- PWA / App Instalável -->
+  <meta name="theme-color" content="#0B0D12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="STUDIO.FIT" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            console: {
+              bg: '#0B0D12',
+              surface: '#141822',
+              panel: '#1A202E',
+              border: '#262F42',
+              cyan: '#00E5FF',
+              emerald: '#10B981',
+              amber: '#FFB800',
+              coral: '#FF5E3A',
+              muted: '#8A96AD'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body { background-color: #0B0D12; color: #F1F5F9; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    .console-btn {
+      transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+    .console-btn:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6); }
+    .vu-segment { transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+    .muscle-part { transition: fill 0.25s ease, opacity 0.25s ease; }
+
+    /* Animações dos Aparelhos & Movimentos */
+    @keyframes anim-push-h { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(18px); } }
+    @keyframes anim-push-inc { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(14px, -14px); } }
+    @keyframes anim-push-v { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+    @keyframes anim-pull-v { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(20px); } }
+    @keyframes anim-pull-h { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-18px); } }
+    @keyframes anim-fly-in { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.45); } }
+    @keyframes anim-fly-out { 0%, 100% { transform: scaleX(0.55); } 50% { transform: scaleX(1.15); } }
+    @keyframes anim-raise-l { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-68deg); } }
+    @keyframes anim-raise-r { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(68deg); } }
+    @keyframes anim-curl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-75deg); } }
+    @keyframes anim-leg-ext { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-68deg); } }
+    @keyframes anim-leg-curl { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(68deg); } }
+    @keyframes anim-squat { 0%, 100% { transform: translateY(12px); } 50% { transform: translateY(-6px); } }
+    @keyframes anim-shrug { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes anim-crunch { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(24deg); } }
+    @keyframes anim-plank { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+    .demo-push-h { animation: anim-push-h 2.3s ease-in-out infinite; }
+    .demo-push-inc { animation: anim-push-inc 2.3s ease-in-out infinite; }
+    .demo-push-v { animation: anim-push-v 2.3s ease-in-out infinite; }
+    .demo-pull-v { animation: anim-pull-v 2.3s ease-in-out infinite; }
+    .demo-pull-h { animation: anim-pull-h 2.3s ease-in-out infinite; }
+    .demo-fly-in { transform-origin: 70px 65px; animation: anim-fly-in 2.3s ease-in-out infinite; }
+    .demo-fly-out { transform-origin: 70px 65px; animation: anim-fly-out 2.3s ease-in-out infinite; }
+    .demo-raise-l { transform-origin: 54px 48px; animation: anim-raise-l 2.3s ease-in-out infinite; }
+    .demo-raise-r { transform-origin: 86px 48px; animation: anim-raise-r 2.3s ease-in-out infinite; }
+    .demo-curl { transform-origin: 62px 66px; animation: anim-curl 2.1s ease-in-out infinite; }
+    .demo-leg-ext { transform-origin: 68px 82px; animation: anim-leg-ext 2.3s ease-in-out infinite; }
+    .demo-leg-curl { transform-origin: 68px 82px; animation: anim-leg-curl 2.3s ease-in-out infinite; }
+    .demo-squat { animation: anim-squat 2.5s ease-in-out infinite; }
+    .demo-shrug { animation: anim-shrug 2s ease-in-out infinite; }
+    .demo-crunch { transform-origin: 56px 84px; animation: anim-crunch 2.3s ease-in-out infinite; }
+    .demo-plank { animation: anim-plank 2s ease-in-out infinite; }
+
+    @media print {
+      body { background: #FFFFFF !important; color: #111827 !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-page-break { page-break-after: always; break-after: page; }
+    }
+    .print-only { display: none; }
+  </style>
+</head>
+<body class="min-h-screen pb-36 select-none">
+
+  <!-- TOP CONSOLE HEADER -->
+  <header class="no-print sticky top-0 z-40 bg-[#0B0D12]/95 backdrop-blur-md border-b border-console-border">
+    <div class="max-w-3xl mx-auto px-3 sm:px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-console-panel border border-console-cyan/40 flex items-center justify-center shadow-[0_0_12px_rgba(0,229,255,0.18)]">
+            <svg class="w-5 h-5 text-console-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-mono text-sm sm:text-base font-bold tracking-wider text-white">STUDIO<span class="text-console-cyan">.FIT</span></h1>
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-console-emerald/15 text-console-emerald border border-console-emerald/30">SEQ-5</span>
+            </div>
+            <p class="text-[11px] text-console-muted font-mono" id="queue-subtitle">FILA ATIVA: TREINO A</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button onclick="openBioModal()" class="console-btn px-2.5 py-2 rounded-lg bg-console-panel border border-console-border hover:border-console-cyan/50 flex items-center gap-1.5 text-xs font-mono text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-console-cyan animate-pulse"></span>
+            <span id="header-water-badge">0.0/4.9L</span>
+          </button>
+
+          <button onclick="exportToPDF()" class="console-btn px-2.5 py-2 rounded-lg bg-console-panel border border-console-border hover:border-console-amber/50 flex items-center gap-1.5 text-xs font-mono text-console-amber">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span class="hidden sm:inline">PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mounjaro / Low Energy Adaptation Toggle -->
+      <div class="mt-2.5 pt-2.5 border-t border-console-border/70 flex flex-wrap items-center justify-between gap-2">
+        <button id="nausea-toggle-btn" onclick="toggleAdaptationMode()" class="console-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs font-mono transition-colors bg-console-surface border-console-border text-console-muted">
+          <span id="nausea-led" class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+          <span>MODO ADAPTAÇÃO / NÁUSEA</span>
+        </button>
+        <div class="flex items-center gap-2 text-[11px] font-mono text-console-muted">
+          <span>META: <strong id="session-time-est" class="text-slate-200">~40 MIN</strong></span>
+          <span>•</span>
+          <span id="session-progress-text" class="text-console-cyan font-semibold">0/15 SÉRIES</span>
+        </div>
+      </div>
+
+      <!-- VU Meter Session Progress Bar -->
+      <div class="mt-2 grid gap-1 h-1.5" id="vu-meter-bar" style="grid-template-columns: repeat(15, minmax(0, 1fr));"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="no-print max-w-3xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+    <!-- Workout Selector Tabs (A, B, C, D, E) -->
+    <section>
+      <div class="flex items-center justify-between mb-1.5 px-0.5">
+        <span class="text-[11px] font-mono uppercase tracking-wider text-console-muted">Canal de Treino (Sequencial)</span>
+        <span class="text-[11px] font-mono text-console-emerald" id="next-queue-hint">★ Próximo da fila: A</span>
+      </div>
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2" id="workout-tabs"></div>
+    </section>
+
+    <!-- Adaptation Mode Banner -->
+    <div id="adaptation-banner" class="hidden rounded-xl bg-console-amber/10 border border-console-amber/40 p-3 text-xs text-amber-200 flex items-start gap-2.5">
+      <svg class="w-5 h-5 text-console-amber shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+      </svg>
+      <div>
+        <p class="font-semibold text-console-amber font-mono uppercase">Modo Leve / Estômago Sensível Ativo</p>
+        <p class="mt-0.5 text-slate-300 leading-relaxed">Meta reduzida para <strong>2 séries por aparelho</strong> (~25-30 min). Evite prender a respiração e beba pequenos goles de água.</p>
+      </div>
+    </div>
+
+    <!-- Active Exercise Anatomical Visualizer & Equipment Demo -->
+    <section class="rounded-2xl bg-console-surface border border-console-border overflow-hidden shadow-xl">
+      <div class="px-4 py-2.5 bg-console-panel/80 border-b border-console-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-console-coral"></span>
+          <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-200">Monitor Anatômico &amp; Execução</h2>
+        </div>
+        <span id="viz-exercise-index" class="font-mono text-xs text-console-cyan bg-console-cyan/10 px-2 py-0.5 rounded border border-console-cyan/30">CH 01/05</span>
+      </div>
+
+      <div class="p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <!-- SVG Diagrams -->
+        <div class="md:col-span-6 grid grid-cols-2 gap-2">
+          <!-- Box 1: Equipment + Animated Stick Figure -->
+          <div class="bg-[#0E121B] rounded-xl border border-console-cyan/30 p-2.5 flex flex-col items-center justify-between min-h-[175px]">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-console-cyan mb-1">Aparelho &amp; Movimento</span>
+            <div class="w-full max-w-[145px] flex-1 flex items-center justify-center" id="equipment-svg-container"></div>
+            <div class="mt-1.5 pt-1.5 border-t border-console-border/60 w-full text-center text-[10px] font-mono text-slate-300" id="equip-label">Supino Máquina</div>
+          </div>
+
+          <!-- Box 2: Muscle Activation Map -->
+          <div class="bg-[#0E121B] rounded-xl border border-console-border/80 p-2.5 flex flex-col items-center justify-between min-h-[175px]">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-console-muted mb-1">Músculos Ativados</span>
+            <div class="w-full max-w-[155px] flex-1 flex items-center justify-center" id="anatomical-svg-container"></div>
+            <div class="mt-1.5 pt-1.5 border-t border-console-border/60 w-full flex items-center justify-center gap-3 text-[10px] font-mono">
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-console-coral inline-block"></span><span class="text-slate-300">Foco</span></div>
+              <div class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-console-amber inline-block"></span><span class="text-slate-300">Auxiliar</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercise Details & Posture Guide -->
+        <div class="md:col-span-6 space-y-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="viz-muscle-tag" class="text-[11px] font-mono uppercase px-2 py-0.5 rounded bg-console-coral/15 text-console-coral border border-console-coral/30">Peitoral Maior</span>
+              <span id="viz-reps-tag" class="text-[11px] font-mono px-2 py-0.5 rounded bg-console-panel text-slate-300 border border-console-border">3x 10-12 reps</span>
+            </div>
+            <h3 id="viz-exercise-title" class="mt-1.5 text-lg sm:text-xl font-bold text-white leading-snug">1. Supino Reto na Máquina</h3>
+          </div>
+
+          <div class="rounded-xl bg-console-panel/70 border border-console-border/80 p-3 space-y-2">
+            <div class="flex items-start gap-2">
+              <span class="font-mono text-[11px] text-console-cyan font-bold mt-0.5">AJUSTE:</span>
+              <p id="viz-setup-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="font-mono text-[11px] text-console-emerald font-bold mt-0.5">EXECUÇÃO:</span>
+              <p id="viz-exec-text" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <div id="viz-nausea-note" class="hidden rounded-lg bg-console-amber/10 border border-console-amber/30 px-3 py-2 text-xs text-amber-200"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Exercises Channel Strip List -->
+    <section class="space-y-2.5">
+      <div class="flex items-center justify-between px-0.5">
+        <h2 class="font-mono text-xs uppercase tracking-wider text-console-muted">Canais do Treino (Toque no card para ver o mapa)</h2>
+        <button onclick="resetCurrentWorkoutSets()" class="text-[11px] font-mono text-console-muted hover:text-console-coral underline">Limpar séries</button>
+      </div>
+      <div id="exercises-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- Complete Workout & Advance Queue Button -->
+    <section class="pt-2 pb-8">
+      <button onclick="completeWorkoutAndAdvance()" class="console-btn w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 border border-emerald-400/40 text-white font-mono font-bold text-sm sm:text-base tracking-wide flex items-center justify-center gap-2.5 shadow-[0_0_20px_rgba(16,185,129,0.25)]">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span id="complete-btn-label">CONCLUIR TREINO A E AVANÇAR FILA</span>
+      </button>
+      <p class="text-center text-[11px] text-console-muted font-mono mt-2">
+        Faltou algum dia? Sem problemas: o sistema guarda exatamente onde você parou.
+      </p>
+    </section>
+  </main>
+
+  <!-- STICKY BOTTOM CONSOLE REST TIMER -->
+  <footer class="no-print fixed bottom-0 inset-x-0 z-40 bg-[#0E121B]/95 backdrop-blur-lg border-t border-console-border">
+    <div class="max-w-3xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div id="timer-led" class="w-3 h-3 rounded-full bg-console-muted transition-colors"></div>
+        <div>
+          <span class="block text-[10px] font-mono uppercase text-console-muted leading-none">Descanso</span>
+          <span id="timer-display" class="font-mono text-2xl sm:text-3xl font-bold text-white tracking-wider">01:00</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button onclick="startRestTimer(60)" class="console-btn px-3 py-2.5 rounded-xl bg-console-panel border border-console-cyan/40 text-console-cyan font-mono text-xs sm:text-sm font-bold hover:bg-console-cyan/10">60s</button>
+        <button onclick="startRestTimer(90)" class="console-btn px-3 py-2.5 rounded-xl bg-console-panel border border-console-border text-slate-200 font-mono text-xs sm:text-sm font-bold hover:border-console-cyan/40">90s</button>
+        <button id="timer-pause-btn" onclick="togglePauseTimer()" class="console-btn px-3 py-2.5 rounded-xl bg-console-surface border border-console-border text-slate-300 font-mono text-xs sm:text-sm">Pausar</button>
+        <button onclick="resetRestTimer()" class="console-btn p-2.5 rounded-xl bg-console-surface border border-console-border text-console-muted hover:text-white" title="Zerar cronômetro">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BIOMETRICS, WATER & SUPPLEMENTS MODAL -->
+  <div id="bio-modal" class="no-print hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-console-surface border border-console-border rounded-t-2xl sm:rounded-2xl p-4 sm:p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-console-border pb-3">
+        <div>
+          <h3 class="font-mono text-sm font-bold text-white uppercase tracking-wider">Painel Diário // Hidratação &amp; Dados</h3>
+          <p class="text-xs text-console-muted">Controle rápido para Mounjaro, Creatina e peso</p>
+        </div>
+        <button onclick="closeBioModal()" class="p-2 rounded-lg bg-console-panel text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Water Tracker -->
+      <div class="rounded-xl bg-console-panel border border-console-border p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-mono text-xs font-bold text-console-cyan uppercase block">Meta Dinâmica de Água (35 ml/kg)</span>
+            <span id="modal-water-formula" class="text-[10px] font-mono text-console-muted">141,05 kg × 35 ml (recalcula ao atualizar peso)</span>
+          </div>
+          <span id="modal-water-text" class="font-mono text-sm font-bold text-white">0.0 L / 4.9 L</span>
+        </div>
+        <div class="w-full h-3 bg-[#0B0D12] rounded-full overflow-hidden border border-console-border">
+          <div id="modal-water-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex items-center gap-1.5 pt-1">
+          <button onclick="addWater(0.25)" class="console-btn flex-1 py-2.5 rounded-lg bg-console-cyan/10 border border-console-cyan/30 text-console-cyan font-mono text-xs font-bold">+ 250 ml</button>
+          <button onclick="addWater(0.5)" class="console-btn flex-1 py-2.5 rounded-lg bg-console-cyan/20 border border-console-cyan/50 text-console-cyan font-mono text-xs font-bold">+ 500 ml</button>
+          <button onclick="addWater(-0.25)" class="console-btn px-3 py-2.5 rounded-lg bg-console-surface border border-console-border text-slate-400 font-mono text-xs">- 250</button>
+          <button onclick="resetWater()" class="console-btn px-3 py-2.5 rounded-lg bg-console-surface border border-console-border text-slate-400 font-mono text-xs">Zerar</button>
+        </div>
+      </div>
+
+      <!-- Daily Supplements -->
+      <div class="rounded-xl bg-console-panel border border-console-border p-3.5 space-y-2">
+        <span class="font-mono text-xs font-bold text-slate-200 uppercase block">Checklist Suplementos (Hoje)</span>
+        <label class="flex items-center justify-between p-2.5 rounded-lg bg-console-surface border border-console-border cursor-pointer">
+          <div>
+            <p class="text-sm font-medium text-white">Creatina (3g a 5g)</p>
+            <p class="text-[11px] text-console-muted">Todos os dias, mesmo sem treinar (protege músculo no Mounjaro)</p>
+          </div>
+          <input type="checkbox" id="chk-creatine" onchange="saveDailyChecklist()" class="w-5 h-5 accent-emerald-500 rounded">
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-lg bg-console-surface border border-console-border cursor-pointer">
+          <div>
+            <p class="text-sm font-medium text-white">Multivitamínico</p>
+            <p class="text-[11px] text-console-muted">Tomar junto com refeição sólida para não dar enjoo</p>
+          </div>
+          <input type="checkbox" id="chk-multi" onchange="saveDailyChecklist()" class="w-5 h-5 accent-emerald-500 rounded">
+        </label>
+      </div>
+
+      <!-- Biometrics -->
+      <div class="rounded-xl bg-console-panel border border-console-border p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-xs font-bold text-slate-200 uppercase">Registro de Peso (1,85m • 25 anos)</span>
+          <span class="text-[11px] font-mono text-console-emerald">Início: 143,25 kg</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="number" step="0.05" id="weight-input" value="141.05" class="flex-1 bg-[#0B0D12] border border-console-border rounded-lg px-3 py-2 font-mono text-sm text-white focus:outline-none focus:border-console-cyan">
+          <button onclick="saveWeight()" class="console-btn px-4 py-2 rounded-lg bg-console-emerald/20 border border-console-emerald/40 text-console-emerald font-mono text-xs font-bold">Atualizar</button>
+        </div>
+        <p id="weight-diff-text" class="text-xs font-mono text-console-muted">Atual: 141,05 kg (-2,20 kg eliminados até agora)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="no-print fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-console-panel border border-console-emerald/50 text-white font-mono text-xs shadow-2xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-console-emerald"></span>
+      <span id="toast-message">Treino concluído!</span>
+    </div>
+  </div>
+
+  <!-- PRINTABLE PDF LAYOUT -->
+  <div id="pdf-print-container" class="print-only p-6 bg-white text-gray-900"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DADOS DOS 5 TREINOS (A, B, C, D, E)
+    // =========================================================================
+    const WORKOUTS = {
+      A: {
+        id: 'A', shortTitle: 'TREINO A', title: 'Peito e Abdômen', subtitle: 'Empurrar Horizontal + Core',
+        exercises: [
+          { id: 'a1', name: '1. Supino Reto na Máquina', reps: '3x 10-12', muscleTag: 'Peitoral Maior', equipType: 'machine_chest_flat', equipName: 'Supino Máquina', primary: ['chest'], secondary: ['front_delts', 'triceps'], setup: 'Ajuste a altura do banco para que as manoplas fiquem alinhadas com o meio do peito.', exec: 'Encoste bem as costas e ombros no banco. Empurre à frente sem travar os cotovelos no final e controle o retorno em 2 segundos.', nauseaNote: null },
+          { id: 'a2', name: '2. Supino Inclinado na Máquina', reps: '3x 10-12', muscleTag: 'Peitoral Superior', equipType: 'machine_chest_incline', equipName: 'Supino Inclinado', primary: ['chest'], secondary: ['front_delts', 'triceps'], setup: 'Posicione o assento um pouco mais baixo que no supino reto para focar a parte superior do peito.', exec: 'Mantenha os pés firmes no chão, empurre para cima e para frente sem tirar os ombros do encosto.', nauseaNote: null },
+          { id: 'a3', name: '3. Crucifixo na Máquina (Voador / Peck Deck)', reps: '3x 12', muscleTag: 'Peitoral (Isolado)', equipType: 'peck_deck', equipName: 'Voador / Peck Deck', primary: ['chest'], secondary: ['front_delts'], setup: 'Regule os braços da máquina para que os cotovelos fiquem levemente abaixo da linha dos ombros.', exec: 'Feche os braços à frente mantendo uma leve flexão nos cotovelos; abra devagar até sentir alongar confortavelmente.', nauseaNote: null },
+          { id: 'a4', name: '4. Cross-over na Polia Alta', reps: '3x 12', muscleTag: 'Peitoral Inferior', equipType: 'cable_crossover', equipName: 'Polia Alta (Cross)', primary: ['chest'], secondary: ['front_delts', 'abs'], setup: 'Coloque as polias no topo, dê um passo à frente para estabilizar o tronco e incline levemente o corpo.', exec: 'Puxe os pegadores para baixo e para o centro, unindo as mãos na altura do quadril/umbigo.', nauseaNote: null },
+          { id: 'a5', name: '5. Abdominal na Máquina (ou Supra)', reps: '3x 15', muscleTag: 'Reto Abdominal', equipType: 'ab_machine', equipName: 'Máquina Abdominal', primary: ['abs'], secondary: ['obliques'], setup: 'Ajuste o apoio acolchoado no peito ou ombros e escolha uma carga leve.', exec: 'Solte o ar pela boca enquanto contrai o abdômen flexionando o tronco à frente; volte devagar sem soltar o peso.', nauseaNote: 'Atenção Mounjaro: Se sentir refluxo ou enjoo ao comprimir o estômago, substitua pela Prancha apoiada no banco.' }
+        ]
+      },
+      B: {
+        id: 'B', shortTitle: 'TREINO B', title: 'Costas e Trapézio', subtitle: 'Puxadas Verticais e Horizontais',
+        exercises: [
+          { id: 'b1', name: '1. Puxada Frontal na Polia Alta', reps: '3x 10-12', muscleTag: 'Dorsais (Largura)', equipType: 'lat_pulldown', equipName: 'Polia Alta (Puxador)', primary: ['lats'], secondary: ['biceps', 'rear_delts', 'upper_back'], setup: 'Prenda os joelhos firmemente sob a almofada e segure a barra um pouco mais aberta que a largura dos ombros.', exec: 'Estufe o peito, puxe a barra em direção à parte superior do peito levando os cotovelos para baixo e para trás.', nauseaNote: null },
+          { id: 'b2', name: '2. Remada Baixa na Polia (Triângulo)', reps: '3x 10-12', muscleTag: 'Costas (Espessura)', equipType: 'seated_cable_row', equipName: 'Remada Baixa Polia', primary: ['upper_back', 'lats'], secondary: ['biceps', 'rear_delts'], setup: 'Apoie os pés na plataforma com joelhos semiflexionados e mantenha a coluna reta.', exec: 'Puxe o triângulo em direção ao umbigo fechando as escápulas atrás; evite balançar o tronco.', nauseaNote: null },
+          { id: 'b3', name: '3. Remada Articulada na Máquina', reps: '3x 10-12', muscleTag: 'Dorsais e Romboides', equipType: 'machine_row', equipName: 'Remada Articulada', primary: ['upper_back', 'lats'], secondary: ['biceps', 'rear_delts'], setup: 'Ajuste o apoio do peito para que você alcance as manoplas sem curvar as costas.', exec: 'Puxe os pegadores para trás mantendo os cotovelos próximos ao corpo e segure 1 segundo na contração.', nauseaNote: 'Atenção Mounjaro: Evite apertar demais o estômago contra o apoio frontal se tiver acabado de comer.' },
+          { id: 'b4', name: '4. Pulldown na Polia Alta', reps: '3x 12', muscleTag: 'Latíssimo do Dorso', equipType: 'straight_arm_pulldown', equipName: 'Polia Alta (Em pé)', primary: ['lats'], secondary: ['triceps', 'abs'], setup: 'Em pé de frente para a polia alta, segure a barra reta ou corda com braços quase estendidos.', exec: 'Abaixe a barra até encostar nas coxas mantendo os braços firmes e o tronco levemente inclinado.', nauseaNote: null },
+          { id: 'b5', name: '5. Encolhimento de Ombros com Halteres', reps: '3x 12-15', muscleTag: 'Trapézio Superior', equipType: 'dumbbell_shrug', equipName: 'Par de Halteres', primary: ['traps'], secondary: ['forearms'], setup: 'Em pé com postura alinhada, segure um halter em cada mão ao lado do corpo.', exec: 'Eleve os ombros em direção às orelhas em linha reta (sem girar), segure 1 segundo no topo e desça devagar.', nauseaNote: null }
+        ]
+      },
+      C: {
+        id: 'C', shortTitle: 'TREINO C', title: 'Pernas (Quadríceps)', subtitle: 'Foco Anterior + Panturrilha',
+        exercises: [
+          { id: 'c1', name: '1. Cadeira Extensora', reps: '3x 12-15', muscleTag: 'Quadríceps', equipType: 'leg_extension', equipName: 'Cadeira Extensora', primary: ['quads'], secondary: [], setup: 'Alinhe o eixo da máquina com seus joelhos e posicione o rolo sobre a parte inferior da canela.', exec: 'Estenda os joelhos até o topo segurando o banco com as mãos, controle a descida sem bater as placas.', nauseaNote: null },
+          { id: 'c2', name: '2. Leg Press 45º (ou Horizontal)', reps: '3x 10-12', muscleTag: 'Quadríceps e Glúteos', equipType: 'leg_press', equipName: 'Leg Press 45º', primary: ['quads', 'glutes'], secondary: ['hamstrings', 'calves'], setup: 'Apoie os pés na largura dos ombros no meio da plataforma; mantenha lombar e quadril colados no banco.', exec: 'Desça até formar cerca de 90º nos joelhos e empurre usando os calcanhares, sem travar os joelhos no topo.', nauseaNote: 'Atenção Mounjaro: No Leg Press 45º as coxas pressionam o abdômen. Se estiver enjoado, use o Leg Press Horizontal.' },
+          { id: 'c3', name: '3. Agachamento Hack (ou Smith)', reps: '3x 10-12', muscleTag: 'Quadríceps e Glúteos', equipType: 'hack_squat', equipName: 'Agachamento Hack', primary: ['quads', 'glutes'], secondary: ['hamstrings', 'abs'], setup: 'Encoste bem as costas e ombros nas almofadas do Hack, pés firmes um pouco à frente do tronco.', exec: 'Desça de forma controlada mantendo os joelhos alinhados com a ponta dos pés e suba expirando o ar.', nauseaNote: null },
+          { id: 'c4', name: '4. Cadeira Adutora', reps: '3x 12-15', muscleTag: 'Adutores (Parte Interna)', equipType: 'adductor_machine', equipName: 'Cadeira Adutora', primary: ['adductors'], secondary: [], setup: 'Sente-se com as costas totalmente apoiadas e regule a abertura inicial de forma confortável.', exec: 'Feche as pernas de maneira suave, segure 1 segundo no centro e controle a abertura na volta.', nauseaNote: null },
+          { id: 'c5', name: '5. Panturrilha Sentada (ou no Leg Press)', reps: '3x 15', muscleTag: 'Panturrilhas', equipType: 'calf_raise', equipName: 'Banco Panturrilha', primary: ['calves'], secondary: [], setup: 'Apoie apenas a ponta dos pés na borda da plataforma.', exec: 'Alongue bem o calcanhar para baixo e suba o máximo possível na ponta dos pés, pausando 1 segundo no topo.', nauseaNote: null }
+        ]
+      },
+      D: {
+        id: 'D', shortTitle: 'TREINO D', title: 'Ombros e Abdômen', subtitle: 'Deltoides 3D + Estabilidade',
+        exercises: [
+          { id: 'd1', name: '1. Desenvolvimento na Máquina', reps: '3x 10-12', muscleTag: 'Deltoide Anterior/Lateral', equipType: 'shoulder_press', equipName: 'Desenv. Máquina', primary: ['front_delts', 'side_delts'], secondary: ['triceps', 'traps'], setup: 'Ajuste o banco para que as pegadas comecem na altura das orelhas/queixo.', exec: 'Empurre para cima mantendo o abdômen firme e as costas apoiadas no encosto.', nauseaNote: null },
+          { id: 'd2', name: '2. Elevação Lateral com Halteres', reps: '3x 12-15', muscleTag: 'Deltoide Lateral', equipType: 'lateral_raise', equipName: 'Par de Halteres', primary: ['side_delts'], secondary: ['traps'], setup: 'Em pé ou sentado, segure halteres leves ao lado do corpo com cotovelos levemente flexionados.', exec: 'Eleve os braços lateralmente até a altura dos ombros (como se despejasse uma jarra) e desça devagar.', nauseaNote: null },
+          { id: 'd3', name: '3. Elevação Frontal na Polia Baixa', reps: '3x 12', muscleTag: 'Deltoide Anterior', equipType: 'front_raise_cable', equipName: 'Polia Baixa', primary: ['front_delts'], secondary: ['chest'], setup: 'De costas para a polia baixa com corda ou barra reta passando entre as pernas.', exec: 'Eleve os braços à frente até a linha dos ombros sem balançar a lombar.', nauseaNote: null },
+          { id: 'd4', name: '4. Crucifixo Inverso (Peck Deck Invertido)', reps: '3x 12', muscleTag: 'Deltoide Posterior', equipType: 'reverse_fly', equipName: 'Peck Deck Invertido', primary: ['rear_delts'], secondary: ['upper_back'], setup: 'Sente-se de frente para o encosto do voador e segure as manoplas na altura dos ombros.', exec: 'Abra os braços para trás mantendo os cotovelos altos, focando a parte de trás dos ombros.', nauseaNote: null },
+          { id: 'd5', name: '5. Prancha Abdominal', reps: '3x 30s', muscleTag: 'Core Profundo', equipType: 'plank', equipName: 'Colchonete / Banco', primary: ['abs'], secondary: ['obliques', 'front_delts'], setup: 'Apoie os antebraços no colchonete (ou sobre um banco inclinado para facilitar) e alinhe o corpo.', exec: 'Contraia glúteos e abdômen sem deixar o quadril cair e respire normalmente durante os 30 segundos.', nauseaNote: 'Dica Mounjaro: Faça a prancha apoiando os antebraços em um banco alto para evitar pressão no estômago.' }
+        ]
+      },
+      E: {
+        id: 'E', shortTitle: 'TREINO E', title: 'Braços e Posterior', subtitle: 'Bíceps, Tríceps e Posteriores',
+        exercises: [
+          { id: 'e1', name: '1. Cadeira Flexora (ou Mesa Flexora)', reps: '3x 12-15', muscleTag: 'Posterior de Coxa', equipType: 'leg_curl', equipName: 'Cadeira Flexora', primary: ['hamstrings'], secondary: ['calves'], setup: 'Prefira a Cadeira Flexora sentada; ajuste o rolo logo acima do calcanhar.', exec: 'Flexione os joelhos puxando o apoio para baixo/trás e controle o retorno lentamente.', nauseaNote: 'Atenção Mounjaro: Prefira a Cadeira Flexora (sentado) em vez da Mesa Flexora (deitado de bruços).' },
+          { id: 'e2', name: '2. Tríceps Pulley na Polia', reps: '3x 10-12', muscleTag: 'Tríceps', equipType: 'triceps_pushdown', equipName: 'Polia Alta (Barra)', primary: ['triceps'], secondary: [], setup: 'Polia alta com barra reta ou corda; cole os cotovelos ao lado das costelas.', exec: 'Estenda totalmente os braços para baixo sem mover os cotovelos para frente.', nauseaNote: null },
+          { id: 'e3', name: '3. Tríceps Francês na Polia (Corda)', reps: '3x 10-12', muscleTag: 'Tríceps (Cabeça Longa)', equipType: 'triceps_overhead', equipName: 'Polia Alta (Corda)', primary: ['triceps'], secondary: [], setup: 'De costas para a polia média/alta, segure a corda atrás da cabeça com cotovelos apontando para cima.', exec: 'Estenda os antebraços à frente e para cima, retornando até alongar bem atrás da nuca.', nauseaNote: null },
+          { id: 'e4', name: '4. Rosca Direta na Polia Baixa', reps: '3x 10-12', muscleTag: 'Bíceps Braquial', equipType: 'biceps_curl_cable', equipName: 'Polia Baixa', primary: ['biceps'], secondary: ['forearms'], setup: 'Polia baixa com barra reta ou W, postura firme e cotovelos fixos ao lado do corpo.', exec: 'Flexione os cotovelos trazendo a barra em direção aos ombros e desça controlando o peso.', nauseaNote: null },
+          { id: 'e5', name: '5. Rosca Alternada com Halteres', reps: '3x 10-12', muscleTag: 'Bíceps e Antebraço', equipType: 'biceps_curl_db', equipName: 'Par de Halteres', primary: ['biceps'], secondary: ['forearms'], setup: 'Sentado no banco inclinado ou em pé, segure um halter em cada mão.', exec: 'Suba um braço de cada vez girando a palma da mão para cima durante a subida.', nauseaNote: null }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. ESTADO DO APP & ARMAZENAMENTO LOCAL
+    // =========================================================================
+    const STORAGE_KEY = 'studio_fit_abcde_v2';
+    let state = {
+      nextInQueue: 'A',
+      activeTab: 'A',
+      selectedExIndex: 0,
+      adaptationMode: false,
+      completedSets: {},
+      weights: {},
+      waterLiters: 0,
+      creatineDone: false,
+      multiDone: false,
+      currentWeightKg: 141.05
+    };
+
+    function getWaterGoalLiters() {
+      return Math.max(2.5, +((state.currentWeightKg * 35) / 1000).toFixed(1));
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) { console.warn('Erro ao ler localStorage', e); }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. DESENHO DO APARELHO + BONECO ANIMADO (SVG)
+    // =========================================================================
+    function renderEquipmentMotionSVG(equipType) {
+      const frame = '#334155';
+      const pad = '#1E293B';
+      const cable = '#00E5FF';
+      const body = '#CBD5E1';
+      const active = '#FF5E3A';
+
+      let inner = '';
+      switch (equipType) {
+        case 'machine_chest_flat':
+          inner = `
+            <rect x="28" y="34" width="10" height="58" rx="3" fill="${pad}" stroke="${frame}"/>
+            <rect x="28" y="84" width="32" height="8" rx="3" fill="${pad}" stroke="${frame}"/>
+            <line x1="20" y1="22" x2="20" y2="105" stroke="${frame}" stroke-width="4"/>
+            <circle cx="44" cy="36" r="6" fill="${body}"/>
+            <line x1="42" y1="43" x2="42" y2="82" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
+            <polyline points="42,82 64,82 64,104" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-push-h">
+              <line x1="42" y1="50" x2="68" y2="50" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="68" y1="36" x2="68" y2="62" stroke="${cable}" stroke-width="3" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'machine_chest_incline':
+          inner = `
+            <line x1="26" y1="36" x2="36" y2="88" stroke="${pad}" stroke-width="9" stroke-linecap="round"/>
+            <rect x="34" y="84" width="28" height="8" rx="3" fill="${pad}" stroke="${frame}"/>
+            <circle cx="38" cy="36" r="6" fill="${body}"/>
+            <line x1="39" y1="43" x2="46" y2="82" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
+            <polyline points="46,82 66,82 66,104" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-push-inc">
+              <line x1="41" y1="50" x2="64" y2="38" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="66" cy="37" r="3.5" fill="${cable}"/>
+            </g>`;
+          break;
+        case 'peck_deck':
+        case 'reverse_fly':
+          const animClass = equipType === 'peck_deck' ? 'demo-fly-in' : 'demo-fly-out';
+          inner = `
+            <rect x="58" y="34" width="24" height="58" rx="4" fill="${pad}" stroke="${frame}"/>
+            <circle cx="70" cy="26" r="6" fill="${body}"/>
+            <rect x="61" y="35" width="18" height="36" rx="4" fill="${body}"/>
+            <polyline points="62,71 54,96 54,106" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="78,71 86,96 86,106" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="${animClass}">
+              <polyline points="61,44 38,44 38,62" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <polyline points="79,44 102,44 102,62" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="38" y1="36" x2="38" y2="66" stroke="${cable}" stroke-width="2.5"/>
+              <line x1="102" y1="36" x2="102" y2="66" stroke="${cable}" stroke-width="2.5"/>
+            </g>`;
+          break;
+        case 'cable_crossover':
+          inner = `
+            <line x1="22" y1="16" x2="22" y2="106" stroke="${frame}" stroke-width="4"/>
+            <line x1="118" y1="16" x2="118" y2="106" stroke="${frame}" stroke-width="4"/>
+            <circle cx="70" cy="34" r="6" fill="${body}"/>
+            <line x1="70" y1="41" x2="70" y2="74" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <polyline points="70,74 62,104" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <polyline points="70,74 78,104" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-fly-in">
+              <line x1="22" y1="20" x2="54" y2="64" stroke="${cable}" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <line x1="118" y1="20" x2="86" y2="64" stroke="${cable}" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <polyline points="68,46 46,56 56,66" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <polyline points="72,46 94,56 84,66" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'ab_machine':
+          inner = `
+            <rect x="44" y="82" width="32" height="8" rx="3" fill="${pad}" stroke="${frame}"/>
+            <polyline points="56,82 76,82 76,104" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-crunch">
+              <circle cx="52" cy="36" r="6" fill="${body}"/>
+              <line x1="54" y1="43" x2="56" y2="82" stroke="${active}" stroke-width="5.5" stroke-linecap="round"/>
+              <polyline points="54,50 68,44 64,34" fill="none" stroke="${body}" stroke-width="4" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'lat_pulldown':
+          inner = `
+            <polyline points="42,106 42,16 74,16" fill="none" stroke="${frame}" stroke-width="4"/>
+            <rect x="56" y="82" width="28" height="8" rx="3" fill="${pad}" stroke="${frame}"/>
+            <circle cx="70" cy="44" r="6" fill="${body}"/>
+            <line x1="70" y1="51" x2="70" y2="82" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <polyline points="70,82 86,82 86,104" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-pull-v">
+              <line x1="70" y1="16" x2="70" y2="28" stroke="${cable}" stroke-width="2"/>
+              <line x1="52" y1="28" x2="88" y2="28" stroke="${cable}" stroke-width="3" stroke-linecap="round"/>
+              <polyline points="68,54 54,40 54,28" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <polyline points="72,54 86,40 86,28" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'seated_cable_row':
+        case 'machine_row':
+          inner = `
+            <line x1="22" y1="26" x2="22" y2="106" stroke="${frame}" stroke-width="4"/>
+            <rect x="64" y="82" width="32" height="8" rx="3" fill="${pad}" stroke="${frame}"/>
+            <circle cx="80" cy="40" r="6" fill="${body}"/>
+            <line x1="80" y1="47" x2="80" y2="82" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <polyline points="80,82 54,84 44,96" fill="none" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-pull-h">
+              <line x1="22" y1="62" x2="62" y2="62" stroke="${cable}" stroke-width="2"/>
+              <polyline points="80,52 64,62 56,62" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'straight_arm_pulldown':
+          inner = `
+            <polyline points="32,106 32,16 54,16" fill="none" stroke="${frame}" stroke-width="4"/>
+            <circle cx="84" cy="34" r="6" fill="${body}"/>
+            <line x1="82" y1="41" x2="78" y2="74" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="78" y1="74" x2="74" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-pull-v">
+              <line x1="48" y1="16" x2="54" y2="48" stroke="${cable}" stroke-width="2"/>
+              <line x1="80" y1="46" x2="54" y2="48" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'dumbbell_shrug':
+          inner = `
+            <circle cx="70" cy="28" r="6" fill="${body}"/>
+            <rect x="60" y="42" width="20" height="34" rx="4" fill="${body}"/>
+            <line x1="64" y1="76" x2="62" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="76" y1="76" x2="78" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-shrug">
+              <line x1="54" y1="42" x2="86" y2="42" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+              <line x1="54" y1="42" x2="52" y2="74" stroke="${body}" stroke-width="4" stroke-linecap="round"/>
+              <line x1="86" y1="42" x2="88" y2="74" stroke="${body}" stroke-width="4" stroke-linecap="round"/>
+              <rect x="46" y="72" width="12" height="5" rx="2" fill="${cable}"/>
+              <rect x="82" y="72" width="12" height="5" rx="2" fill="${cable}"/>
+            </g>`;
+          break;
+        case 'leg_extension':
+          inner = `
+            <rect x="38" y="44" width="10" height="42" rx="3" fill="${pad}" stroke="${frame}"/>
+            <rect x="38" y="80" width="34" height="8" rx="3" fill="${pad}" stroke="${frame}"/>
+            <circle cx="52" cy="36" r="6" fill="${body}"/>
+            <line x1="52" y1="43" x2="52" y2="80" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="52" y1="80" x2="70" y2="80" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
+            <g class="demo-leg-ext">
+              <line x1="70" y1="80" x2="70" y2="104" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="72" cy="100" r="4" fill="${cable}"/>
+            </g>`;
+          break;
+        case 'leg_curl':
+          inner = `
+            <rect x="38" y="44" width="10" height="42" rx="3" fill="${pad}" stroke="${frame}"/>
+            <rect x="38" y="80" width="34" height="8" rx="3" fill="${pad}" stroke="${frame}"/>
+            <circle cx="52" cy="36" r="6" fill="${body}"/>
+            <line x1="52" y1="43" x2="52" y2="80" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="52" y1="80" x2="70" y2="80" stroke="${body}" stroke-width="5" stroke-linecap="round"/>
+            <g class="demo-leg-curl">
+              <line x1="70" y1="80" x2="94" y2="80" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="92" cy="83" r="4" fill="${cable}"/>
+            </g>`;
+          break;
+        case 'leg_press':
+          inner = `
+            <line x1="28" y1="62" x2="48" y2="88" stroke="${pad}" stroke-width="8" stroke-linecap="round"/>
+            <line x1="48" y1="88" x2="70" y2="88" stroke="${pad}" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="34" cy="54" r="6" fill="${body}"/>
+            <line x1="38" y1="60" x2="56" y2="84" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <g class="demo-push-inc">
+              <polyline points="56,84 68,66 84,54" fill="none" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+              <line x1="78" y1="44" x2="94" y2="62" stroke="${cable}" stroke-width="4" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'hack_squat':
+          inner = `
+            <line x1="42" y1="22" x2="62" y2="104" stroke="${frame}" stroke-width="4"/>
+            <g class="demo-squat">
+              <circle cx="58" cy="32" r="6" fill="${body}"/>
+              <line x1="58" y1="39" x2="64" y2="68" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+              <polyline points="64,68 78,84 72,102" fill="none" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+              <rect x="48" y="36" width="12" height="6" rx="2" fill="${cable}"/>
+            </g>`;
+          break;
+        case 'adductor_machine':
+          inner = `
+            <rect x="46" y="46" width="48" height="34" rx="5" fill="${pad}" stroke="${frame}"/>
+            <circle cx="70" cy="28" r="6" fill="${body}"/>
+            <rect x="61" y="36" width="18" height="32" rx="4" fill="${body}"/>
+            <g class="demo-fly-in">
+              <polyline points="62,68 42,84 42,104" fill="none" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+              <polyline points="78,68 98,84 98,104" fill="none" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'calf_raise':
+          inner = `
+            <rect x="52" y="96" width="36" height="8" rx="2" fill="${frame}"/>
+            <g class="demo-shrug">
+              <circle cx="70" cy="24" r="6" fill="${body}"/>
+              <line x1="70" y1="31" x2="70" y2="66" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="65" y1="66" x2="65" y2="96" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+              <line x1="75" y1="66" x2="75" y2="96" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'shoulder_press':
+          inner = `
+            <rect x="58" y="44" width="24" height="46" rx="4" fill="${pad}" stroke="${frame}"/>
+            <circle cx="70" cy="34" r="6" fill="${body}"/>
+            <rect x="61" y="43" width="18" height="34" rx="4" fill="${body}"/>
+            <g class="demo-push-v">
+              <polyline points="61,48 46,48 46,32" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <polyline points="79,48 94,48 94,32" fill="none" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="40" y1="32" x2="52" y2="32" stroke="${cable}" stroke-width="3"/>
+              <line x1="88" y1="32" x2="100" y2="32" stroke="${cable}" stroke-width="3"/>
+            </g>`;
+          break;
+        case 'lateral_raise':
+          inner = `
+            <circle cx="70" cy="28" r="6" fill="${body}"/>
+            <rect x="61" y="36" width="18" height="38" rx="4" fill="${body}"/>
+            <line x1="65" y1="74" x2="63" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="75" y1="74" x2="77" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-raise-l">
+              <line x1="58" y1="44" x2="54" y2="76" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="54" cy="78" r="3.5" fill="${cable}"/>
+            </g>
+            <g class="demo-raise-r">
+              <line x1="82" y1="44" x2="86" y2="76" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="86" cy="78" r="3.5" fill="${cable}"/>
+            </g>`;
+          break;
+        case 'front_raise_cable':
+          inner = `
+            <line x1="34" y1="24" x2="34" y2="106" stroke="${frame}" stroke-width="4"/>
+            <circle cx="74" cy="30" r="6" fill="${body}"/>
+            <line x1="74" y1="37" x2="74" y2="72" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="74" y1="72" x2="74" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-raise-r">
+              <line x1="34" y1="98" x2="74" y2="74" stroke="${cable}" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <line x1="74" y1="44" x2="74" y2="74" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'plank':
+          inner = `
+            <line x1="22" y1="88" x2="118" y2="88" stroke="${frame}" stroke-width="4"/>
+            <g class="demo-plank">
+              <circle cx="96" cy="64" r="5.5" fill="${body}"/>
+              <polyline points="92,68 92,84 104,84" fill="none" stroke="${body}" stroke-width="4" stroke-linecap="round"/>
+              <line x1="90" y1="68" x2="34" y2="84" stroke="${active}" stroke-width="5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'triceps_pushdown':
+          inner = `
+            <polyline points="38,106 38,16 60,16" fill="none" stroke="${frame}" stroke-width="4"/>
+            <circle cx="78" cy="30" r="6" fill="${body}"/>
+            <line x1="78" y1="37" x2="78" y2="72" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="78" y1="72" x2="78" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="76" y1="44" x2="74" y2="62" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-pull-v">
+              <line x1="58" y1="16" x2="58" y2="46" stroke="${cable}" stroke-width="2"/>
+              <line x1="74" y1="62" x2="56" y2="48" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'triceps_overhead':
+          inner = `
+            <polyline points="34,106 34,26 48,26" fill="none" stroke="${frame}" stroke-width="4"/>
+            <circle cx="76" cy="34" r="6" fill="${body}"/>
+            <line x1="74" y1="41" x2="70" y2="74" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="70" y1="74" x2="68" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="74" y1="44" x2="76" y2="26" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-push-h">
+              <line x1="46" y1="26" x2="64" y2="26" stroke="${cable}" stroke-width="2"/>
+              <line x1="76" y1="26" x2="92" y2="24" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+            </g>`;
+          break;
+        case 'biceps_curl_cable':
+        case 'biceps_curl_db':
+        default:
+          inner = `
+            ${equipType === 'biceps_curl_cable' ? `<line x1="34" y1="24" x2="34" y2="106" stroke="${frame}" stroke-width="4"/>` : ''}
+            <circle cx="78" cy="30" r="6" fill="${body}"/>
+            <line x1="78" y1="37" x2="78" y2="72" stroke="${body}" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="78" y1="72" x2="78" y2="104" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="76" y1="44" x2="74" y2="66" stroke="${body}" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="demo-curl">
+              <line x1="74" y1="66" x2="54" y2="66" stroke="${active}" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="52" cy="66" r="4" fill="${cable}"/>
+            </g>`;
+          break;
+      }
+
+      return `
+        <svg viewBox="0 0 140 115" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <line x1="14" y1="106" x2="126" y2="106" stroke="#262F42" stroke-width="2" stroke-linecap="round"/>
+          ${inner}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. BONECO ANATÔMICO (FRENTE & COSTAS)
+    // =========================================================================
+    function renderAnatomicalSVG(primaryList = [], secondaryList = [], isPrint = false) {
+      const baseFill = isPrint ? '#E5E7EB' : '#1F2937';
+      const strokeColor = isPrint ? '#9CA3AF' : '#374151';
+      const primaryFill = '#FF5E3A';
+      const secondaryFill = '#FFB800';
+      const labelColor = isPrint ? '#4B5563' : '#8A96AD';
+
+      const getFill = (part) => {
+        if (primaryList.includes(part)) return primaryFill;
+        if (secondaryList.includes(part)) return secondaryFill;
+        return baseFill;
+      };
+
+      return `
+        <svg viewBox="0 0 220 205" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <text x="55" y="13" text-anchor="middle" fill="${labelColor}" font-family="monospace" font-size="9" font-weight="bold">FRENTE</text>
+          <text x="165" y="13" text-anchor="middle" fill="${labelColor}" font-family="monospace" font-size="9" font-weight="bold">COSTAS</text>
+
+          <!-- FRENTE -->
+          <circle cx="55" cy="30" r="10" fill="${baseFill}" stroke="${strokeColor}" stroke-width="1"/>
+          <rect x="50" y="39" width="10" height="7" rx="2" fill="${baseFill}"/>
+          <polygon points="40,46 50,42 50,46" fill="${getFill('traps')}" class="muscle-part"/>
+          <polygon points="70,46 60,42 60,46" fill="${getFill('traps')}" class="muscle-part"/>
+          <path d="M41,47 L54,47 L54,65 L42,63 Z" fill="${getFill('chest')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M69,47 L56,47 L56,65 L68,63 Z" fill="${getFill('chest')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <ellipse cx="36" cy="52" rx="5.5" ry="7" fill="${getFill('front_delts')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <ellipse cx="74" cy="52" rx="5.5" ry="7" fill="${getFill('front_delts')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <ellipse cx="33" cy="51" rx="3" ry="6" fill="${getFill('side_delts')}" class="muscle-part"/>
+          <ellipse cx="77" cy="51" rx="3" ry="6" fill="${getFill('side_delts')}" class="muscle-part"/>
+          <rect x="29" y="59" width="7" height="19" rx="3.5" fill="${getFill('biceps')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="74" y="59" width="7" height="19" rx="3.5" fill="${getFill('biceps')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="27" y="79" width="6" height="20" rx="3" fill="${getFill('forearms')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="77" y="79" width="6" height="20" rx="3" fill="${getFill('forearms')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="47" y="67" width="16" height="31" rx="3" fill="${getFill('abs')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M41,65 L46,67 L46,96 L40,94 Z" fill="${getFill('obliques')}" stroke="${strokeColor}" stroke-width="0.5" class="muscle-part"/>
+          <path d="M69,65 L64,67 L64,96 L70,94 Z" fill="${getFill('obliques')}" stroke="${strokeColor}" stroke-width="0.5" class="muscle-part"/>
+          <path d="M40,101 L51,101 L49,144 L41,144 Z" fill="${getFill('quads')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M70,101 L59,101 L61,144 L69,144 Z" fill="${getFill('quads')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <polygon points="51,102 55,102 53,134 50,134" fill="${getFill('adductors')}" class="muscle-part"/>
+          <polygon points="59,102 55,102 57,134 60,134" fill="${getFill('adductors')}" class="muscle-part"/>
+          <path d="M41,148 L49,148 L48,186 L42,186 Z" fill="${baseFill}" stroke="${strokeColor}" stroke-width="0.6"/>
+          <path d="M69,148 L61,148 L62,186 L68,186 Z" fill="${baseFill}" stroke="${strokeColor}" stroke-width="0.6"/>
+
+          <line x1="110" y1="18" x2="110" y2="192" stroke="${strokeColor}" stroke-width="0.6" stroke-dasharray="3 3"/>
+
+          <!-- COSTAS -->
+          <circle cx="165" cy="30" r="10" fill="${baseFill}" stroke="${strokeColor}" stroke-width="1"/>
+          <polygon points="165,40 150,47 165,64 180,47" fill="${getFill('traps')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <ellipse cx="146" cy="52" rx="5.5" ry="7" fill="${getFill('rear_delts')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <ellipse cx="184" cy="52" rx="5.5" ry="7" fill="${getFill('rear_delts')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="155" y="53" width="20" height="20" rx="3" fill="${getFill('upper_back')}" stroke="${strokeColor}" stroke-width="0.5" class="muscle-part"/>
+          <path d="M149,56 L155,56 L157,88 L150,82 Z" fill="${getFill('lats')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M181,56 L175,56 L173,88 L180,82 Z" fill="${getFill('lats')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="139" y="59" width="7" height="19" rx="3.5" fill="${getFill('triceps')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="184" y="59" width="7" height="19" rx="3.5" fill="${getFill('triceps')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="137" y="79" width="6" height="20" rx="3" fill="${getFill('forearms')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="187" y="79" width="6" height="20" rx="3" fill="${getFill('forearms')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <rect x="157" y="74" width="16" height="15" rx="2" fill="${baseFill}" stroke="${strokeColor}" stroke-width="0.5"/>
+          <path d="M150,90 L164,90 L164,109 L150,106 Z" fill="${getFill('glutes')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M180,90 L166,90 L166,109 L180,106 Z" fill="${getFill('glutes')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M151,111 L162,111 L160,145 L152,145 Z" fill="${getFill('hamstrings')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M179,111 L168,111 L170,145 L178,145 Z" fill="${getFill('hamstrings')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M151,149 L160,149 L158,186 L153,186 Z" fill="${getFill('calves')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+          <path d="M179,149 L170,149 L172,186 L177,186 Z" fill="${getFill('calves')}" stroke="${strokeColor}" stroke-width="0.6" class="muscle-part"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 5. RENDERIZAÇÃO DA INTERFACE
+    // =========================================================================
+    function renderTabs() {
+      const container = document.getElementById('workout-tabs');
+      container.innerHTML = '';
+      ['A', 'B', 'C', 'D', 'E'].forEach(key => {
+        const w = WORKOUTS[key];
+        const isActive = state.activeTab === key;
+        const isNext = state.nextInQueue === key;
+        const btn = document.createElement('button');
+        btn.onclick = () => selectWorkoutTab(key);
+        btn.className = `console-btn relative py-2.5 px-1.5 rounded-xl border text-center flex flex-col items-center justify-center transition-all ${
+          isActive
+            ? 'bg-console-panel border-console-cyan text-white shadow-[0_0_15px_rgba(0,229,255,0.2)]'
+            : 'bg-console-surface border-console-border text-console-muted hover:text-slate-200'
+        }`;
+        btn.innerHTML = `
+          ${isNext ? '<span class="absolute -top-1.5 right-1.5 px-1.5 py-0.2 rounded bg-console-emerald text-[#0B0D12] font-mono text-[9px] font-bold">VEZ</span>' : ''}
+          <span class="font-mono text-base sm:text-lg font-bold ${isActive ? 'text-console-cyan' : ''}">${key}</span>
+          <span class="text-[10px] truncate max-w-full px-1 mt-0.5">${w.title.split(' ')[0]}</span>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function renderVisualizer() {
+      const w = WORKOUTS[state.activeTab];
+      const ex = w.exercises[state.selectedExIndex] || w.exercises[0];
+      const targetSets = state.adaptationMode ? 2 : 3;
+      const repsLabel = ex.reps.replace(/^3x/, `${targetSets}x`);
+
+      document.getElementById('viz-exercise-index').textContent = `CH 0${state.selectedExIndex + 1}/05`;
+      document.getElementById('viz-muscle-tag').textContent = ex.muscleTag;
+      document.getElementById('viz-reps-tag').textContent = `${repsLabel} reps`;
+      document.getElementById('viz-exercise-title').textContent = ex.name;
+      document.getElementById('viz-setup-text').textContent = ex.setup;
+      document.getElementById('viz-exec-text').textContent = ex.exec;
+      document.getElementById('equip-label').textContent = ex.equipName;
+
+      document.getElementById('equipment-svg-container').innerHTML = renderEquipmentMotionSVG(ex.equipType);
+      document.getElementById('anatomical-svg-container').innerHTML = renderAnatomicalSVG(ex.primary, ex.secondary, false);
+
+      const noteBox = document.getElementById('viz-nausea-note');
+      if (ex.nauseaNote) {
+        noteBox.textContent = ex.nauseaNote;
+        noteBox.classList.remove('hidden');
+      } else {
+        noteBox.classList.add('hidden');
+      }
+    }
+
+    function renderExerciseList() {
+      const w = WORKOUTS[state.activeTab];
+      const listEl = document.getElementById('exercises-list');
+      listEl.innerHTML = '';
+      const targetSets = state.adaptationMode ? 2 : 3;
+
+      w.exercises.forEach((ex, idx) => {
+        const isSelected = state.selectedExIndex === idx;
+        const setsArr = state.completedSets[ex.id] || [false, false, false];
+        const weightVal = state.weights[ex.id] || '';
+        const allDone = setsArr.slice(0, targetSets).every(Boolean);
+
+        const card = document.createElement('div');
+        card.onclick = () => {
+          state.selectedExIndex = idx;
+          renderVisualizer();
+          renderExerciseList();
+        };
+
+        card.className = `rounded-xl border p-3 sm:p-3.5 transition-all cursor-pointer ${
+          isSelected
+            ? 'bg-console-panel border-console-cyan/70 shadow-[0_0_16px_rgba(0,229,255,0.12)]'
+            : allDone
+              ? 'bg-console-surface/70 border-console-emerald/40'
+              : 'bg-console-surface border-console-border hover:border-slate-600'
+        }`;
+
+        let setButtonsHTML = '';
+        for (let s = 0; s < targetSets; s++) {
+          const checked = !!setsArr[s];
+          setButtonsHTML += `
+            <button
+              onclick="event.stopPropagation(); toggleSet('${ex.id}', ${s})"
+              class="console-btn w-11 h-10 sm:w-12 sm:h-11 rounded-lg font-mono text-xs font-bold flex items-center justify-center border ${
+                checked
+                  ? 'bg-console-emerald border-emerald-300 text-[#0B0D12] shadow-[0_0_10px_rgba(16,185,129,0.35)]'
+                  : 'bg-[#0B0D12] border-console-border text-slate-400 hover:text-white'
+              }"
+            >
+              S${s + 1}
+            </button>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-[11px] px-1.5 py-0.5 rounded ${isSelected ? 'bg-console-cyan/20 text-console-cyan' : 'bg-[#0B0D12] text-console-muted'}">0${idx + 1}</span>
+                <h3 class="font-semibold text-sm sm:text-base ${allDone ? 'text-emerald-300 line-through decoration-emerald-500/60' : 'text-white'}">${ex.name.replace(/^\d+\.\s*/, '')}</h3>
+                ${ex.nauseaNote ? '<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-console-amber/15 text-console-amber border border-console-amber/30">Estômago</span>' : ''}
+              </div>
+              <p class="text-xs text-console-muted font-mono">${ex.equipName} • ${ex.muscleTag} • ${ex.reps.replace(/^3x/, targetSets + 'x')}</p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-console-border/60" onclick="event.stopPropagation()">
+              <div class="flex items-center bg-[#0B0D12] border border-console-border rounded-lg px-2 h-10 sm:h-11 w-24">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  placeholder="Carga"
+                  value="${weightVal}"
+                  onchange="updateExerciseWeight('${ex.id}', this.value)"
+                  class="w-full bg-transparent font-mono text-xs sm:text-sm text-white text-right focus:outline-none"
+                />
+                <span class="text-[10px] font-mono text-console-muted ml-1">kg</span>
+              </div>
+              <div class="flex items-center gap-1.5">${setButtonsHTML}</div>
+            </div>
+          </div>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function renderHeaderStatus() {
+      const w = WORKOUTS[state.activeTab];
+      const targetSets = state.adaptationMode ? 2 : 3;
+      const totalSets = w.exercises.length * targetSets;
+      let doneCount = 0;
+
+      w.exercises.forEach(ex => {
+        const arr = state.completedSets[ex.id] || [];
+        for (let i = 0; i < targetSets; i++) {
+          if (arr[i]) doneCount++;
+        }
+      });
+
+      document.getElementById('queue-subtitle').textContent = `FILA ATIVA: TREINO ${state.nextInQueue} (${WORKOUTS[state.nextInQueue].title.toUpperCase()})`;
+      document.getElementById('next-queue-hint').textContent = `★ Próximo da fila: ${state.nextInQueue}`;
+      document.getElementById('session-time-est').textContent = state.adaptationMode ? '~25 MIN' : '~40 MIN';
+      document.getElementById('session-progress-text').textContent = `${doneCount}/${totalSets} SÉRIES`;
+      document.getElementById('complete-btn-label').textContent = `CONCLUIR TREINO ${state.activeTab} E AVANÇAR FILA`;
+
+      const waterGoal = getWaterGoalLiters();
+      document.getElementById('header-water-badge').textContent = `${state.waterLiters.toFixed(1)}/${waterGoal.toFixed(1)}L`;
+
+      const vuBar = document.getElementById('vu-meter-bar');
+      vuBar.style.gridTemplateColumns = `repeat(${totalSets}, minmax(0, 1fr))`;
+      vuBar.innerHTML = '';
+      for (let i = 0; i < totalSets; i++) {
+        const seg = document.createElement('div');
+        const active = i < doneCount;
+        let activeColor = 'bg-console-emerald shadow-[0_0_6px_rgba(16,185,129,0.6)]';
+        if (i >= Math.floor(totalSets * 0.75)) activeColor = 'bg-console-cyan shadow-[0_0_6px_rgba(0,229,255,0.6)]';
+        seg.className = `vu-segment rounded-sm ${active ? activeColor : 'bg-console-panel'}`;
+        vuBar.appendChild(seg);
+      }
+
+      const btn = document.getElementById('nausea-toggle-btn');
+      const led = document.getElementById('nausea-led');
+      const banner = document.getElementById('adaptation-banner');
+      if (state.adaptationMode) {
+        btn.className = 'console-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs font-mono transition-colors bg-console-amber/15 border-console-amber/50 text-console-amber';
+        led.className = 'w-2.5 h-2.5 rounded-full bg-console-amber shadow-[0_0_8px_#FFB800]';
+        banner.classList.remove('hidden');
+      } else {
+        btn.className = 'console-btn flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs font-mono transition-colors bg-console-surface border-console-border text-console-muted';
+        led.className = 'w-2.5 h-2.5 rounded-full bg-slate-600';
+        banner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 6. INTERAÇÕES DO USUÁRIO
+    // =========================================================================
+    function selectWorkoutTab(key) {
+      state.activeTab = key;
+      state.selectedExIndex = 0;
+      saveState();
+      renderAll();
+    }
+
+    function toggleSet(exId, setIdx) {
+      if (!state.completedSets[exId]) state.completedSets[exId] = [false, false, false];
+      state.completedSets[exId][setIdx] = !state.completedSets[exId][setIdx];
+      if (state.completedSets[exId][setIdx]) startRestTimer(60);
+      saveState();
+      renderExerciseList();
+      renderHeaderStatus();
+    }
+
+    function updateExerciseWeight(exId, val) {
+      state.weights[exId] = val;
+      saveState();
+    }
+
+    function toggleAdaptationMode() {
+      state.adaptationMode = !state.adaptationMode;
+      saveState();
+      renderAll();
+      showToast(state.adaptationMode ? 'Modo Adaptação ativado (2 séries)' : 'Modo Normal ativado (3 séries)');
+    }
+
+    function resetCurrentWorkoutSets() {
+      const w = WORKOUTS[state.activeTab];
+      w.exercises.forEach(ex => { state.completedSets[ex.id] = [false, false, false]; });
+      saveState();
+      renderAll();
+      showToast(`Séries do Treino ${state.activeTab} limpas`);
+    }
+
+    function completeWorkoutAndAdvance() {
+      const order = ['A', 'B', 'C', 'D', 'E'];
+      const currentIdx = order.indexOf(state.activeTab);
+      const nextKey = order[(currentIdx + 1) % order.length];
+      const w = WORKOUTS[state.activeTab];
+      w.exercises.forEach(ex => { state.completedSets[ex.id] = [false, false, false]; });
+
+      state.nextInQueue = nextKey;
+      state.activeTab = nextKey;
+      state.selectedExIndex = 0;
+      saveState();
+      renderAll();
+      showToast(`Treino concluído! Próximo da fila: Treino ${nextKey}`);
+    }
+
+    // =========================================================================
+    // 7. CRONÔMETRO DE DESCANSO + ALERTA SONORO
+    // =========================================================================
+    let timerSeconds = 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      const display = document.getElementById('timer-display');
+      const led = document.getElementById('timer-led');
+      display.textContent = `${mins}:${secs}`;
+
+      if (timerRunning && timerSeconds > 0) {
+        display.className = 'font-mono text-2xl sm:text-3xl font-bold text-console-cyan tracking-wider';
+        led.className = 'w-3 h-3 rounded-full bg-console-cyan animate-ping';
+      } else if (timerSeconds === 0) {
+        display.className = 'font-mono text-2xl sm:text-3xl font-bold text-console-emerald tracking-wider';
+        led.className = 'w-3 h-3 rounded-full bg-console-emerald';
+      } else {
+        display.className = 'font-mono text-2xl sm:text-3xl font-bold text-white tracking-wider';
+        led.className = 'w-3 h-3 rounded-full bg-console-muted';
+      }
+    }
+
+    function startRestTimer(seconds) {
+      clearInterval(timerInterval);
+      timerSeconds = seconds;
+      timerRunning = true;
+      document.getElementById('timer-pause-btn').textContent = 'Pausar';
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (!timerRunning) return;
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds === 0) {
+            timerRunning = false;
+            clearInterval(timerInterval);
+            playBeep();
+            showToast('Descanso finalizado! Próxima série.');
+            updateTimerDisplay();
+          }
+        }
+      }, 1000);
+    }
+
+    function togglePauseTimer() {
+      if (timerSeconds === 0) return;
+      timerRunning = !timerRunning;
+      document.getElementById('timer-pause-btn').textContent = timerRunning ? 'Pausar' : 'Retomar';
+      updateTimerDisplay();
+    }
+
+    function resetRestTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 60;
+      document.getElementById('timer-pause-btn').textContent = 'Pausar';
+      updateTimerDisplay();
+    }
+
+    // =========================================================================
+    // 8. MODAL DE ÁGUA, SUPLEMENTOS & PESO
+    // =========================================================================
+    function openBioModal() {
+      updateBioModalUI();
+      document.getElementById('bio-modal').classList.remove('hidden');
+    }
+
+    function closeBioModal() {
+      document.getElementById('bio-modal').classList.add('hidden');
+    }
+
+    function updateBioModalUI() {
+      const waterGoal = getWaterGoalLiters();
+      const pct = Math.min(100, Math.round((state.waterLiters / waterGoal) * 100));
+      document.getElementById('modal-water-formula').textContent = `${state.currentWeightKg.toFixed(2)} kg × 35 ml (recalcula ao atualizar peso)`;
+      document.getElementById('modal-water-text').textContent = `${state.waterLiters.toFixed(1)} L / ${waterGoal.toFixed(1)} L`;
+      document.getElementById('modal-water-bar').style.width = `${pct}%`;
+      document.getElementById('chk-creatine').checked = state.creatineDone;
+      document.getElementById('chk-multi').checked = state.multiDone;
+      document.getElementById('weight-input').value = state.currentWeightKg;
+
+      const diff = (state.currentWeightKg - 143.25).toFixed(2);
+      document.getElementById('weight-diff-text').textContent = `Atual: ${state.currentWeightKg.toFixed(2)} kg (${diff} kg desde 13/11)`;
+    }
+
+    function addWater(amount) {
+      state.waterLiters = Math.max(0, +(state.waterLiters + amount).toFixed(2));
+      saveState();
+      updateBioModalUI();
+      renderHeaderStatus();
+    }
+
+    function resetWater() {
+      state.waterLiters = 0;
+      saveState();
+      updateBioModalUI();
+      renderHeaderStatus();
+    }
+
+    function saveDailyChecklist() {
+      state.creatineDone = document.getElementById('chk-creatine').checked;
+      state.multiDone = document.getElementById('chk-multi').checked;
+      saveState();
+    }
+
+    function saveWeight() {
+      const val = parseFloat(document.getElementById('weight-input').value);
+      if (!isNaN(val) && val > 40 && val < 300) {
+        state.currentWeightKg = val;
+        saveState();
+        updateBioModalUI();
+        renderHeaderStatus();
+        showToast(`Peso atualizado: ${val.toFixed(2)} kg • Nova meta de água: ${getWaterGoalLiters().toFixed(1)}L`);
+      }
+    }
+
+    // =========================================================================
+    // 9. GERADOR DE PDF COMPLETO
+    // =========================================================================
+    function exportToPDF() {
+      const container = document.getElementById('pdf-print-container');
+      let html = `
+        <div style="border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-end;">
+          <div>
+            <h1 style="font-size: 22px; font-weight: 800; margin: 0; color: #111827;">FICHA DE TREINO SEQUENCIAL (ABCDE)</h1>
+            <p style="font-size: 12px; color: #4B5563; margin: 4px 0 0 0;">Duração: ~40 min • Descanso: 60s a 90s • Peso: ${state.currentWeightKg} kg • Meta Água: ${getWaterGoalLiters()} L/dia</p>
+          </div>
+          <div style="text-align: right; font-size: 11px; color: #374151;">
+            <span style="display: inline-block; width: 10px; height: 10px; background: #FF5E3A; margin-right: 4px;"></span>Foco Principal
+            <span style="display: inline-block; width: 10px; height: 10px; background: #FFB800; margin-left: 10px; margin-right: 4px;"></span>Auxiliar
+          </div>
+        </div>
+      `;
+
+      ['A', 'B', 'C', 'D', 'E'].forEach((key, wIdx) => {
+        const w = WORKOUTS[key];
+        html += `
+          <div class="${wIdx < 4 ? 'print-page-break' : ''}" style="margin-bottom: 24px;">
+            <div style="background: #F3F4F6; border-left: 5px solid #111827; padding: 8px 12px; margin-bottom: 12px;">
+              <h2 style="font-size: 16px; font-weight: 700; margin: 0; color: #111827;">${w.shortTitle} — ${w.title}</h2>
+              <p style="font-size: 11px; color: #4B5563; margin: 2px 0 0 0;">${w.subtitle} • 5 Aparelhos</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr; gap: 10px;">
+        `;
+
+        w.exercises.forEach(ex => {
+          const savedWeight = state.weights[ex.id] ? `${state.weights[ex.id]} kg` : '____ kg';
+          html += `
+            <div style="border: 1px solid #D1D5DB; border-radius: 8px; padding: 10px; display: flex; gap: 10px; align-items: center; break-inside: avoid;">
+              <div style="width: 90px; flex-shrink: 0; background: #111827; border-radius: 6px; padding: 4px;">
+                ${renderEquipmentMotionSVG(ex.equipType)}
+              </div>
+              <div style="width: 115px; flex-shrink: 0;">
+                ${renderAnatomicalSVG(ex.primary, ex.secondary, true)}
+              </div>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <strong style="font-size: 13px; color: #111827;">${ex.name}</strong>
+                  <span style="font-size: 11px; font-weight: 700; background: #FEE2E2; color: #991B1B; padding: 2px 6px; border-radius: 4px;">${ex.reps}</span>
+                </div>
+                <p style="font-size: 11px; color: #374151; margin: 0 0 3px 0;"><strong>Aparelho:</strong> ${ex.equipName} • <strong>Foco:</strong> ${ex.muscleTag}</p>
+                <p style="font-size: 11px; color: #374151; margin: 0 0 3px 0;"><strong>Ajuste:</strong> ${ex.setup}</p>
+                <p style="font-size: 11px; color: #374151; margin: 0 0 5px 0;"><strong>Execução:</strong> ${ex.exec}</p>
+                <div style="font-size: 11px; color: #111827; border-top: 1px dashed #D1D5DB; padding-top: 4px; display: flex; justify-content: space-between;">
+                  <span>Carga: <strong>${savedWeight}</strong></span>
+                  <span>Séries: [ &nbsp; ] &nbsp; [ &nbsp; ] &nbsp; [ &nbsp; ]</span>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html;
+      setTimeout(() => window.print(), 150);
+    }
+
+    // =========================================================================
+    // 10. TOAST & INICIALIZAÇÃO PWA
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => box.classList.add('opacity-0'), 2800);
+    }
+
+    function initPWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0B0D12"/><rect x="24" y="24" width="464" height="464" rx="92" fill="#141822" stroke="#00E5FF" stroke-width="12"/><g stroke="#00E5FF" stroke-width="26" stroke-linecap="round"><line x1="168" y1="130" x2="168" y2="382"/><line x1="256" y1="130" x2="256" y2="382"/><line x1="344" y1="130" x2="344" y2="382"/></g><rect x="132" y="190" width="72" height="44" rx="12" fill="#10B981"/><rect x="220" y="278" width="72" height="44" rx="12" fill="#FF5E3A"/><rect x="308" y="170" width="72" height="44" rx="12" fill="#FFB800"/></svg>`;
+        const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+        const appleIcon = document.getElementById('apple-touch-icon');
+        if (appleIcon) appleIcon.href = iconUrl;
+
+        const manifest = {
+          name: 'STUDIO.FIT — Treino ABCDE',
+          short_name: 'STUDIO.FIT',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0B0D12',
+          theme_color: '#0B0D12',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+        };
+        const manifestEl = document.getElementById('pwa-manifest');
+        if (manifestEl) {
+          manifestEl.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        }
+      } catch (e) {}
+    }
+
+    function renderAll() {
+      try { renderTabs(); } catch (e) { console.error(e); }
+      try { renderVisualizer(); } catch (e) { console.error(e); }
+      try { renderExerciseList(); } catch (e) { console.error(e); }
+      try { renderHeaderStatus(); } catch (e) { console.error(e); }
+      try { updateTimerDisplay(); } catch (e) { console.error(e); }
+    }
+
+    function bootApp() {
+      loadState();
+      if (!WORKOUTS[state.nextInQueue]) state.nextInQueue = 'A';
+      state.activeTab = state.nextInQueue;
+      initPWA();
+      renderAll();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
